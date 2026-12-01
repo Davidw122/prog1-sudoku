@@ -22,6 +22,7 @@ class SudokuGenerator:
 	Return:
 	None
     '''
+    ## Person 1
     def __init__(self, row_length, removed_cells):
         pass
 
@@ -31,6 +32,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: list[list]
     '''
+    ## Person 1
     def get_board(self):
         pass
 
@@ -41,6 +43,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
+    ## Person 1
     def print_board(self):
         pass
 
@@ -54,6 +57,7 @@ class SudokuGenerator:
 	
 	Return: boolean
     '''
+    ## Person 1
     def valid_in_row(self, row, num):
         pass
 
@@ -67,6 +71,7 @@ class SudokuGenerator:
 	
 	Return: boolean
     '''
+    ## Person 1
     def valid_in_col(self, col, num):
         pass
 
@@ -82,6 +87,7 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
+    ## Person 2
     def valid_in_box(self, row_start, col_start, num):
         pass
     
@@ -95,6 +101,7 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
+    ## Person 2
     def is_valid(self, row, col, num):
         pass
 
@@ -108,6 +115,7 @@ class SudokuGenerator:
 
 	Return: None
     '''
+    ## Person 2
     def fill_box(self, row_start, col_start):
         pass
     
@@ -118,6 +126,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
+    ## Person 2
     def fill_diagonal(self):
         pass
 
@@ -184,6 +193,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
+    ## Person 2
     def remove_cells(self):
         pass
 
