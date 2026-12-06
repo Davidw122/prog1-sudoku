@@ -98,7 +98,11 @@ class SudokuGenerator:
     '''
     ## Person 2
     def valid_in_box(self, row_start, col_start, num):
-        pass
+        for i in range(row_start, row_start + self.box_length):
+            for j in range(col_start, col_start + self.box_length):
+                if self.board[i][j] == num:
+                    return False
+        return True
     
     '''
     Determines if it is valid to enter num at (row, col) in the board
@@ -112,7 +116,10 @@ class SudokuGenerator:
     '''
     ## Person 2
     def is_valid(self, row, col, num):
-        pass
+        row_start = row // self.box_length * self.box_length
+        col_start = col // self.box_length * self.box_length
+        return self.valid_in_row(row, num) and self.valid_in_col(col, num) and self.valid_in_box(row_start, col_start,
+                                                                                                 num)
 
     '''
     Fills the specified 3x3 box with values
@@ -126,7 +133,14 @@ class SudokuGenerator:
     '''
     ## Person 2
     def fill_box(self, row_start, col_start):
-        pass
+        for row in range(row_start, row_start + self.box_length):
+            for col in range(col_start, col_start + self.box_length):
+                rand_num = random.randint(1, self.row_length)
+
+                while not self.valid_in_box(row_start, col_start, rand_num):
+                    rand_num = random.randint(1, self.row_length)
+
+                self.board[row][col] = rand_num
     
     '''
     Fills the three boxes along the main diagonal of the board
@@ -137,7 +151,8 @@ class SudokuGenerator:
     '''
     ## Person 2
     def fill_diagonal(self):
-        pass
+        for i in range(0, self.row_length, self.box_length):
+            self.fill_box(i, i)
 
     '''
     DO NOT CHANGE
@@ -204,7 +219,14 @@ class SudokuGenerator:
     '''
     ## Person 2
     def remove_cells(self):
-        pass
+        count = 0
+        while count < self.removed_cells:
+            row = random.randint(0, self.row_length - 1)
+            col = random.randint(0, self.row_length - 1)
+
+            if self.board[row][col] != 0:
+                self.board[row][col] = 0
+                count += 1
 
 '''
 DO NOT CHANGE
