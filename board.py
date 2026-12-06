@@ -66,7 +66,16 @@ class Board:
 
 
     def select(self, row, col):
-        pass
+        if 0 <= row < 9 and 0 <= col < 9:
+
+            # Deselect the previously selected cell
+            if self.selected_cell is not None:
+                old_row, old_col = self.selected_cell
+                self.cells[old_row][old_col].selected = False
+
+            # Select the new cell
+            self.selected_cell = (row, col)
+            self.cells[row][col].selected = True
 
     def click(self, x, y):
         if 0 <= x <= 540 and 0 <= y <= 540:
@@ -77,11 +86,24 @@ class Board:
             return None
 
     def clear(self):
-        pass
+        if self.selected_cell is not None:
+            row, col = self.selected_cell
+            cell = self.cells[row][col]
+
+            # Only clear cells that were originally empty
+            if cell.original_value == 0:
+                cell.set_cell_value(0)
+                cell.set_sketched_value(0)
+                self.update_board()
 
     def sketch(self, value):
-        pass
+        if self.selected_cell is not None:
+            row, col = self.selected_cell
+            cell = self.cells[row][col]
 
+            # Only sketch into editable cells
+            if cell.original_value == 0 and 1 <= value <= 9:
+                cell.set_sketched_value(value)
     # Person 4 - Gameplay and board functionality
     def place_number(self, value):
         if self.selected_cell is not None:
