@@ -82,7 +82,7 @@ class Board:
         ]
 
         for label, x in buttons:
-            rect = pygame.Rect(x, 550, 100, 40)
+            rect = pygame.Rect(x - 30, 550, 100, 40)
 
             pygame.draw.rect(self.screen, "gold", rect)
             pygame.draw.rect(self.screen, "black", rect, 2)
