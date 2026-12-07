@@ -73,12 +73,12 @@ class Board:
                 cell.draw()
 
         # Draw the three buttons
-        font = pygame.font.SysFont("arialrounded", 20)
+        font = pygame.font.SysFont("arialrounded", 16)
 
         buttons = [
-            ("RESET", 140),
-            ("RESTART", 230),
-            ("EXIT", 320)
+            ("RESET", 90),
+            ("RESTART", 250),
+            ("EXIT", 410)
         ]
 
         for label, x in buttons:
