@@ -80,9 +80,6 @@ def end_screen(screen, won):
     inner_button = pygame.Rect(195, 310, 150, 55)
     pygame.draw.rect(screen, (240, 105, 0), inner_button)
 
-    # White inner border
-    pygame.draw.rect(screen, (255, 255, 255), inner_button, 4)
-
     # Button text
     text = button_font.render(button_text, True, (255, 255, 255))
     text_rect = text.get_rect(center=inner_button.center)
