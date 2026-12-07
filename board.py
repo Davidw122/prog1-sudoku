@@ -8,7 +8,7 @@ class Board:
     # Person 3 - Board setup and visual structure
     def __init__(self, width, height, screen, difficulty):
         pass
-
+        self.board = generate_sudoku(9, removed_cells)
     def draw(self):
         pass
 
