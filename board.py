@@ -1,35 +1,149 @@
 from cell import Cell
 import pygame
-from sudoku_generator import *
-
+from sudoku_generator import generate_sudoku
+pygame.init()
 # Person 3 and Person 4 - Board class
 
 class Board:
     # Person 3 - Board setup and visual structure
     def __init__(self, width, height, screen, difficulty):
-        pass
+        self.width = width
+        self.height = height
+        self.screen = screen
+        self.difficulty = difficulty
+        self.selected_cell = None
+
+        self.cell_width = width // 9
+        self.cell_height = height // 9
+
+        if difficulty == "easy":
+            removed_cells = 30
+        elif difficulty == "medium":
+            removed_cells = 40
+        elif difficulty == "hard":
+            removed_cells = 50
+        else:
+            raise ValueError("Invalid difficulty")
+
         self.board = generate_sudoku(9, removed_cells)
+
+        self.cells = []
+
+        for row in range(9):
+            cell_row = []
+
+            for col in range(9):
+                cell = Cell(self.board[row][col],
+                            row, col, self.screen)
+
+                cell.cell_width = self.cell_width
+                cell.cell_height = self.cell_height
+
+                cell_row.append(cell)
+
+            self.cells.append(cell_row)
+
     def draw(self):
-        pass
+        self.screen.fill("white")
+
+        # Draw the Sudoku grid
+        for i in range(10):
+            if i % 3 == 0:
+                thickness = 5
+            else:
+                thickness = 2
+
+            pygame.draw.line(
+                self.screen, "black",
+                (i * self.cell_width, 0),
+                (i * self.cell_width, self.height),
+                thickness
+            )
+
+            pygame.draw.line(
+                self.screen, "black",
+                (0, i * self.cell_height),
+                (self.width, i * self.cell_height),
+                thickness
+            )
+
+        # Draw all existing Cell objects
+        for row in self.cells:
+            for cell in row:
+                cell.draw()
+
+        # Draw the three buttons
+        font = pygame.font.SysFont("arialrounded", 20)
+
+        buttons = [
+            ("RESET", 140),
+            ("RESTART", 230),
+            ("EXIT", 320)
+        ]
+
+        for label, x in buttons:
+            rect = pygame.Rect(x, 550, 100, 40)
+
+            pygame.draw.rect(self.screen, "gold", rect)
+            pygame.draw.rect(self.screen, "black", rect, 2)
+
+            text = font.render(label, True, "black")
+            text_rect = text.get_rect(center=rect.center)
+
+            self.screen.blit(text, text_rect)
+
 
     def select(self, row, col):
-        pass
+        if 0 <= row < 9 and 0 <= col < 9:
+
+            # Deselect the previously selected cell
+            if self.selected_cell is not None:
+                old_row, old_col = self.selected_cell
+                self.cells[old_row][old_col].selected = False
+
+            # Select the new cell
+            self.selected_cell = (row, col)
+            self.cells[row][col].selected = True
 
     def click(self, x, y):
-        pass
+        if (0 <= x < self.cell_width * 9
+                and 0 <= y < self.cell_height * 9):
+            row = y // self.cell_height
+            col = x // self.cell_width
+
+            return row, col
+
+        return None
 
     def clear(self):
-        pass
+        if self.selected_cell is not None:
+            row, col = self.selected_cell
+            cell = self.cells[row][col]
+
+            # Only clear cells that were originally empty
+            if cell.original_value == 0:
+                cell.set_cell_value(0)
+                cell.set_sketched_value(0)
+                self.update_board()
 
     def sketch(self, value):
-        pass
+        if self.selected_cell is not None:
+            row, col = self.selected_cell
+            cell = self.cells[row][col]
 
+            # Only sketch into editable cells
+            if cell.original_value == 0 and 1 <= value <= 9:
+                cell.set_sketched_value(value)
     # Person 4 - Gameplay and board functionality
     def place_number(self, value):
         if self.selected_cell is not None:
-            cell = self.cells[self.selected_cell[0]][self.selected_cell[1]]
+            row, col = self.selected_cell
+            cell = self.cells[row][col]
 
-            cell.set_cell_value(value)
+            if cell.original_value == 0 and 1 <= value <= 9:
+                cell.set_cell_value(value)
+                cell.set_sketched_value(0)
+                self.update_board()
 
 
     def reset_to_original(self):
@@ -37,6 +151,8 @@ class Board:
             for cell in row:
                 cell.set_cell_value(cell.original_value)
                 cell.set_sketched_value(0)
+
+        self.update_board()
 
     def is_full(self):
         for row in self.cells:
@@ -86,3 +202,4 @@ class Board:
                     return False
 
         return True
+
